@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "private-federated-learning"
+version = "0.1.0"
+description = "Federated learning and differential privacy from scratch: FedAvg, FedProx, SCAFFOLD, DP-SGD with an RDP accountant, user-level DP-FedAvg and a membership-inference attack, on non-IID clients with a known Bayes-optimal accuracy."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1", "numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pfl = "pfl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
